@@ -81,6 +81,8 @@
     <string name="dock_zoom_out">Уменьшить</string>
     <string name="dock_fit">Показать всё</string>
     <string name="dock_add">Добавить</string>
+    <string name="dock_add_track">Добавить трек</string>
+    <string name="dock_remove_track">Удалить трек</string>
     <string name="status_note_count">%1$d нот</string>
     <string name="panel_sound">Звук: %1$s</string>
     <string name="panel_sound_status">Звук: %1$s · %2$s</string>

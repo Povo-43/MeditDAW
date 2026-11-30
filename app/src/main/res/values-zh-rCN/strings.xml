@@ -81,6 +81,8 @@
     <string name="dock_zoom_out">缩小</string>
     <string name="dock_fit">全览</string>
     <string name="dock_add">添加</string>
+    <string name="dock_add_track">添加音轨</string>
+    <string name="dock_remove_track">删除音轨</string>
     <string name="status_note_count">%1$d 个音符</string>
     <string name="panel_sound">音源: %1$s</string>
     <string name="panel_sound_status">音源: %1$s · %2$s</string>

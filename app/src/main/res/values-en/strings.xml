@@ -81,6 +81,8 @@
     <string name="dock_zoom_out">Zoom out</string>
     <string name="dock_fit">Fit all</string>
     <string name="dock_add">Add</string>
+    <string name="dock_add_track">Add Track</string>
+    <string name="dock_remove_track">Remove Track</string>
     <string name="status_note_count">%1$d notes</string>
     <string name="panel_sound">Sound: %1$s</string>
     <string name="panel_sound_status">Sound: %1$s · %2$s</string>

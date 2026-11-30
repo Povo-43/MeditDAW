@@ -81,6 +81,8 @@
     <string name="dock_zoom_out">Zoom arrière</string>
     <string name="dock_fit">Tout afficher</string>
     <string name="dock_add">Ajouter</string>
+    <string name="dock_add_track">Ajouter piste</string>
+    <string name="dock_remove_track">Supprimer piste</string>
     <string name="status_note_count">%1$d notes</string>
     <string name="panel_sound">Son : %1$s</string>
     <string name="panel_sound_status">Son : %1$s · %2$s</string>

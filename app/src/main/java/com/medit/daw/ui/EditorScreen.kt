@@ -2041,6 +2041,23 @@ private fun ContextDock(
                 onClick = vm::pasteAtPlayhead,
             )
         )
+        add(
+            DockAction(
+                id = "addTrack",
+                icon = Icons.Rounded.Add,
+                label = stringResource(R.string.dock_add_track),
+                onClick = vm::addTrack,
+            )
+        )
+        add(
+            DockAction(
+                id = "removeTrack",
+                icon = Icons.Rounded.Delete,
+                label = stringResource(R.string.dock_remove_track),
+                enabled = project.tracks.size > 1,
+                onClick = { vm.removeTrack(vm.activeTrackIndex()) },
+            )
+        )
     }
     // Note editing actions: an extra bar layered on top of the unselected bar
     // while notes are selected.

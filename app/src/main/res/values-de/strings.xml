@@ -81,6 +81,8 @@
     <string name="dock_zoom_out">Verkleinern</string>
     <string name="dock_fit">Alles anzeigen</string>
     <string name="dock_add">Hinzufügen</string>
+    <string name="dock_add_track">Track hinzufügen</string>
+    <string name="dock_remove_track">Track entfernen</string>
     <string name="status_note_count">%1$d Noten</string>
     <string name="panel_sound">Klang: %1$s</string>
     <string name="panel_sound_status">Klang: %1$s · %2$s</string>
