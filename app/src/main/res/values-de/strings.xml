@@ -57,6 +57,8 @@
     <string name="dock_input_velocity">Eingabe v%1$d</string>
     <string name="dock_velocity_editor">Velocity-Editor</string>
     <string name="dock_pedal">Pedal</string>
+    <string name="dock_ghost_notes">Geister-Noten</string>
+    <string name="dock_ghost_notes_on">Geister-Noten AN</string>
     <string name="dock_tempo">Tempo</string>
     <string name="dock_multiselect">Mehrfachauswahl</string>
     <string name="dock_multiselect_on">Mehrfachauswahl EIN</string>

@@ -82,6 +82,7 @@ import androidx.compose.material.icons.rounded.Speed
 import androidx.compose.material.icons.rounded.Stop
 import androidx.compose.material.icons.rounded.Straighten
 import androidx.compose.material.icons.rounded.Tune
+import androidx.compose.material.icons.rounded.Visibility
 import androidx.compose.material.icons.rounded.Warning
 import androidx.compose.material.icons.rounded.ZoomIn
 import androidx.compose.material.icons.rounded.ZoomOut
@@ -1994,6 +1995,15 @@ private fun ContextDock(
                 label = stringResource(R.string.settings_tempo_section),
                 active = ui.prefs.showTempoLane,
                 onClick = vm::toggleTempoLane,
+            )
+        )
+        add(
+            DockAction(
+                id = "ghostNotes",
+                icon = Icons.Rounded.Visibility,
+                label = if (ui.prefs.showGhostNotes) stringResource(R.string.dock_ghost_notes_on) else stringResource(R.string.dock_ghost_notes),
+                active = ui.prefs.showGhostNotes,
+                onClick = vm::toggleGhostNotes,
             )
         )
         add(

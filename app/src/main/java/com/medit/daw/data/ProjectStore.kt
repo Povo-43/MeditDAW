@@ -42,6 +42,11 @@ data class EditorPrefs(
     /** Shows the editable velocity graph overlaid on the lower part of the roll. */
     val velocityEditor: Boolean = false,
     /**
+     * Draws the other tracks' notes grayed out behind the edited track so the
+     * arrangement stays readable while only the active track can be edited.
+     */
+    val showGhostNotes: Boolean = false,
+    /**
      * Tool mode: a drag draws a selection marquee and a note tap adds/removes
      * that note. Deliberately session-only (not written to autosave) so the
      * editor never starts in an unexpected selection mode.
@@ -233,6 +238,7 @@ object ProjectStore {
         json.put("showSustainLane", prefs.showSustainLane)
         json.put("showTempoLane", prefs.showTempoLane)
         json.put("velocityEditor", prefs.velocityEditor)
+        json.put("showGhostNotes", prefs.showGhostNotes)
         json.put("soundFontVolume", prefs.soundFontVolume.toDouble())
         return json
     }
@@ -424,6 +430,7 @@ object ProjectStore {
             showSustainLane = json.optBoolean("showSustainLane", true),
             showTempoLane = json.optBoolean("showTempoLane", true),
             velocityEditor = json.optBoolean("velocityEditor", false),
+            showGhostNotes = json.optBoolean("showGhostNotes", false),
             soundFontVolume = json.optDouble("soundFontVolume", 1.0)
                 .takeUnless { it.isNaN() }?.toFloat()?.coerceIn(0f, 2f) ?: 1f,
         )

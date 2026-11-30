@@ -57,6 +57,8 @@
     <string name="dock_input_velocity">输入 v%1$d</string>
     <string name="dock_velocity_editor">力度编辑</string>
     <string name="dock_pedal">踏板</string>
+    <string name="dock_ghost_notes">幽灵音符</string>
+    <string name="dock_ghost_notes_on">幽灵音符 开</string>
     <string name="dock_tempo">速度</string>
     <string name="dock_multiselect">多选</string>
     <string name="dock_multiselect_on">多选 开</string>

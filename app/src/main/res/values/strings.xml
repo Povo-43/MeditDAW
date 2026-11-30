@@ -57,6 +57,8 @@
     <string name="dock_input_velocity">入力 v%1$d</string>
     <string name="dock_velocity_editor">ベロシティ編集</string>
     <string name="dock_pedal">ペダル</string>
+    <string name="dock_ghost_notes">ゴースト表示</string>
+    <string name="dock_ghost_notes_on">ゴースト表示 ON</string>
     <string name="dock_tempo">テンポ</string>
     <string name="dock_multiselect">複数選択</string>
     <string name="dock_multiselect_on">複数選択 ON</string>

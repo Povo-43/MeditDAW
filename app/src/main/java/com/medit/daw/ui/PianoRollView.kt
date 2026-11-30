@@ -65,6 +65,8 @@ class PianoRollView @JvmOverloads constructor(
 
     private var project: Project? = null
     private var notesByPitch: Map<Int, List<Note>> = emptyMap()
+    /** Notes of every track except the active one, grouped by pitch for hit-test-free ghost drawing. */
+    private var ghostNotesByPitch: Map<Int, List<Note>> = emptyMap()
     private var prefs = EditorPrefs()
     private var selectionIds: Set<Long> = emptySet()
     private var viewportEpoch = Int.MIN_VALUE
@@ -321,7 +323,10 @@ class PianoRollView @JvmOverloads constructor(
 
         if (projectChanged) {
             rebuildMeter()
-            notesByPitch = project?.notes?.groupBy { it.pitch } ?: emptyMap()
+            val p = project
+            val activeIdx = p?.let { it.activeTrack.coerceIn(0, it.tracks.size - 1) } ?: 0
+            notesByPitch = p?.tracks?.getOrNull(activeIdx)?.notes?.groupBy { it.pitch } ?: emptyMap()
+            ghostNotesByPitch = p?.tracks?.withIndex()?.filter { it.index != activeIdx }?.flatMap { it.value.notes }?.groupBy { it.pitch } ?: emptyMap()
             velocityPreview = null
             velocityPrimaryId = null
             velocityOriginals = emptyList()
@@ -1736,6 +1741,7 @@ class PianoRollView @JvmOverloads constructor(
         canvas.clipRect(contentLeft, contentTop, contentRight, contentBottom)
         drawGrid(canvas, p)
         drawLoopShade(canvas, p)
+        if (prefs.showGhostNotes) drawGhostNotes(canvas, p)
         drawNotes(canvas, p)
         drawGhost(canvas, p)
         drawVelocityEditor(canvas, p)
@@ -1853,6 +1859,47 @@ class PianoRollView @JvmOverloads constructor(
             withAlpha(colDim, 0.045f)
         }
         canvas.drawRect(x1, contentTop, x2, contentBottom, fillPaint)
+    }
+
+    /**
+     * Draws the other tracks' notes grayed out behind the edited track.
+     * Ghost notes are display-only: they are never hit-tested, selected or
+     * edited, so they never interfere with the active track.
+     */
+    private fun drawGhostNotes(canvas: Canvas, p: Project) {
+        val viewStart = startTick - 1
+        val viewEnd = startTick + visibleTicks() + 1
+        for (note in ghostNotesByPitch.values.flatten()) {
+            if (note.endTick < viewStart || note.startTick > viewEnd) continue
+            drawGhostNote(canvas, note)
+        }
+    }
+
+    private fun drawGhostNote(canvas: Canvas, note: Note) {
+        val x1 = tickToX(note.startTick)
+        var x2 = tickToX(note.endTick)
+        if (x2 - x1 < dp(3f)) x2 = x1 + dp(3f)
+        if (x2 < contentLeft || x1 > contentRight) return
+        val top = pitchToTop(note.pitch)
+        val height = rowPx
+        val inset = (height * 0.09f).coerceIn(dp(0.5f), dp(2.5f))
+        val left = max(x1, contentLeft - dp(2f))
+        val right = min(x2, contentRight + dp(2f))
+        if (right <= left) return
+        tmpRect.set(left, top + inset, right, top + height - inset)
+        val radius = min(dp(4f), tmpRect.height() / 2f)
+
+        ghostFill.color = withAlpha(colDim, 0.30f)
+        ghostStroke.color = withAlpha(colFaint, 0.75f)
+        canvas.drawRoundRect(tmpRect, radius, radius, ghostFill)
+        canvas.drawRoundRect(tmpRect, radius, radius, ghostStroke)
+
+        if (tmpRect.width() > dp(34f) && rowPx >= dp(12f)) {
+            noteTextPaint.color = withAlpha(colDim, 0.8f)
+            noteTextPaint.textSize = min(sp(9f), rowPx * 0.55f).coerceAtLeast(sp(7f))
+            val baseline = tmpRect.centerY() - (noteTextPaint.ascent() + noteTextPaint.descent()) / 2f
+            canvas.drawText(noteName(note.pitch), tmpRect.left + dp(4f), baseline, noteTextPaint)
+        }
     }
 
     private fun drawNotes(canvas: Canvas, p: Project) {

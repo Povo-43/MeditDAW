@@ -1004,6 +1004,15 @@ class EditorViewModel(application: Application) : AndroidViewModel(application) 
     }
 
     /**
+     * Shows/hides the other tracks' notes as grayed-out ghosts behind the
+     * edited track. Only the active track's notes can be selected or edited;
+     * ghost notes are display-only.
+     */
+    fun toggleGhostNotes() {
+        _prefs.value = _prefs.value.copy(showGhostNotes = !_prefs.value.showGhostNotes)
+    }
+
+    /**
      * Turns the touch selection tool on/off. While on, drags sweep a marquee
      * and taps add to (or remove from) the current selection.
      */

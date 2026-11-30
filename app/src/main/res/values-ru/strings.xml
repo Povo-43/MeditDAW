@@ -57,6 +57,8 @@
     <string name="dock_input_velocity">Ввод v%1$d</string>
     <string name="dock_velocity_editor">Редактор Velocity</string>
     <string name="dock_pedal">Педаль</string>
+    <string name="dock_ghost_notes">Призрачные ноты</string>
+    <string name="dock_ghost_notes_on">Призрачные ноты ВКЛ</string>
     <string name="dock_tempo">Темп</string>
     <string name="dock_multiselect">Мультивыбор</string>
     <string name="dock_multiselect_on">Мультивыбор ВКЛ</string>
