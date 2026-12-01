@@ -630,38 +630,53 @@ private fun EditorScreen(
             ) {
                 itemsIndexed(project.tracks) { index, track ->
                     val isActive = index == vm.activeTrackIndex()
-                    Surface(
-                        onClick = { vm.selectTrack(index) },
-                        shape = RoundedCornerShape(11.dp),
-                        color = if (isActive) MaterialTheme.colorScheme.primary.copy(alpha = 0.22f)
-                        else MaterialTheme.colorScheme.surfaceContainerHighest,
-                        contentColor = if (isActive) MaterialTheme.colorScheme.primary
-                        else MaterialTheme.colorScheme.onSurface,
-                        border = BorderStroke(
-                            1.dp,
-                            if (isActive) MaterialTheme.colorScheme.primary.copy(alpha = 0.7f)
-                            else MaterialTheme.colorScheme.outline,
-                        ),
-                        modifier = Modifier.heightIn(min = 38.dp),
-                    ) {
-                        Row(
-                            Modifier.padding(horizontal = 10.dp, vertical = 7.dp),
-                            verticalAlignment = Alignment.CenterVertically,
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Surface(
+                            onClick = { vm.selectTrack(index) },
+                            shape = RoundedCornerShape(11.dp),
+                            color = if (isActive) MaterialTheme.colorScheme.primary.copy(alpha = 0.22f)
+                            else MaterialTheme.colorScheme.surfaceContainerHighest,
+                            contentColor = if (isActive) MaterialTheme.colorScheme.primary
+                            else MaterialTheme.colorScheme.onSurface,
+                            border = BorderStroke(
+                                1.dp,
+                                if (isActive) MaterialTheme.colorScheme.primary.copy(alpha = 0.7f)
+                                else MaterialTheme.colorScheme.outline,
+                            ),
+                            modifier = Modifier.heightIn(min = 38.dp),
+                        ) {
+                            Row(
+                                Modifier.padding(horizontal = 10.dp, vertical = 7.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                Icon(
+                                    Icons.Rounded.Audiotrack,
+                                    contentDescription = null,
+                                    tint = if (isActive) MaterialTheme.colorScheme.primary
+                                    else MaterialTheme.colorScheme.onSurface,
+                                    modifier = Modifier.size(15.dp),
+                                )
+                                Spacer(Modifier.width(5.dp))
+                                Text(
+                                    track.name,
+                                    style = MaterialTheme.typography.labelMedium,
+                                    color = if (isActive) MaterialTheme.colorScheme.primary
+                                    else MaterialTheme.colorScheme.onSurface,
+                                    maxLines = 1,
+                                )
+                            }
+                        }
+                        Spacer(Modifier.width(4.dp))
+                        IconButton(
+                            onClick = { if (project.tracks.size > 1) vm.removeTrack(index) },
+                            enabled = project.tracks.size > 1,
+                            modifier = Modifier.size(34.dp),
                         ) {
                             Icon(
-                                Icons.Rounded.Audiotrack,
-                                contentDescription = null,
-                                tint = if (isActive) MaterialTheme.colorScheme.primary
-                                else MaterialTheme.colorScheme.onSurface,
-                                modifier = Modifier.size(15.dp),
-                            )
-                            Spacer(Modifier.width(5.dp))
-                            Text(
-                                track.name,
-                                style = MaterialTheme.typography.labelMedium,
-                                color = if (isActive) MaterialTheme.colorScheme.primary
-                                else MaterialTheme.colorScheme.onSurface,
-                                maxLines = 1,
+                                Icons.Rounded.Delete,
+                                contentDescription = stringResource(R.string.panel_track_delete),
+                                tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f),
+                                modifier = Modifier.size(18.dp),
                             )
                         }
                     }
@@ -2041,23 +2056,6 @@ private fun ContextDock(
                 onClick = vm::pasteAtPlayhead,
             )
         )
-        add(
-            DockAction(
-                id = "addTrack",
-                icon = Icons.Rounded.Add,
-                label = stringResource(R.string.dock_add_track),
-                onClick = vm::addTrack,
-            )
-        )
-        add(
-            DockAction(
-                id = "removeTrack",
-                icon = Icons.Rounded.Delete,
-                label = stringResource(R.string.dock_remove_track),
-                enabled = project.tracks.size > 1,
-                onClick = { vm.removeTrack(vm.activeTrackIndex()) },
-            )
-        )
     }
     // Note editing actions: an extra bar layered on top of the unselected bar
     // while notes are selected.
@@ -2411,11 +2409,43 @@ private fun TrackPanel(
         contentColor = MaterialTheme.colorScheme.onSurface,
     ) {
         Column {
-            Text(
-                stringResource(R.string.panel_track_title),
-                style = MaterialTheme.typography.titleMedium,
-                modifier = Modifier.padding(start = 14.dp, top = 10.dp, bottom = 6.dp),
-            )
+            Row(
+                Modifier.padding(14.dp, 10.dp, 14.dp, 6.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    stringResource(R.string.panel_track_title),
+                    style = MaterialTheme.typography.titleMedium,
+                    modifier = Modifier.weight(1f),
+                )
+                Surface(
+                    onClick = vm::addTrack,
+                    shape = RoundedCornerShape(8.dp),
+                    color = MaterialTheme.colorScheme.surfaceContainerHighest,
+                    contentColor = MaterialTheme.colorScheme.onSurface,
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+                    modifier = Modifier.heightIn(min = 28.dp),
+                ) {
+                    Row(
+                        Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Icon(
+                            Icons.Rounded.Add,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.onSurface,
+                            modifier = Modifier.size(14.dp),
+                        )
+                        Spacer(Modifier.width(4.dp))
+                        Text(
+                            stringResource(R.string.dock_add_track),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurface,
+                            maxLines = 1,
+                        )
+                    }
+                }
+            }
             LazyColumn(Modifier.fillMaxSize()) {
                 itemsIndexed(project.tracks) { index, track ->
                     val isActive = index == vm.activeTrackIndex()
@@ -2590,6 +2620,19 @@ private fun TrackPanel(
                                             color = MaterialTheme.colorScheme.primary,
                                         )
                                     }
+                                }
+                                Spacer(Modifier.width(6.dp))
+                                IconButton(
+                                    onClick = { if (project.tracks.size > 1) vm.removeTrack(index) },
+                                    enabled = project.tracks.size > 1,
+                                    modifier = Modifier.size(28.dp),
+                                ) {
+                                    Icon(
+                                        Icons.Rounded.Delete,
+                                        contentDescription = stringResource(R.string.panel_track_delete),
+                                        tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f),
+                                        modifier = Modifier.size(16.dp),
+                                    )
                                 }
                             }
                             // Per-track export buttons: MIDI / MP3 / M4A.
